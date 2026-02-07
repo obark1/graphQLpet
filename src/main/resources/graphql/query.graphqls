@@ -1,0 +1,29 @@
+interface Pet {
+    name: String
+    owner: Person
+}
+
+type Cat implements Pet {
+    name: String
+    owner: Person
+    doesMeow: Boolean
+}
+
+type Dog implements Pet {
+    name: String
+    owner: Person
+    doesBark: Boolean
+}
+
+type Query {
+    favoritePet: Pet
+}
+
+type Person {
+    firstName: String
+    lastName: String
+}
+
+type Subscription {
+    hello: String
+}
