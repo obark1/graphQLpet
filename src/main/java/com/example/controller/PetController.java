@@ -41,7 +41,10 @@ public class PetController {
 
     @SubscriptionMapping
     public Flux<String> hello() {
-        return petCreatedSink.asFlux();
+        return petCreatedSink.asFlux()
+                .doOnSubscribe(s -> log.info("New subscriber connected"))
+                .doOnCancel(() -> log.info("Subscriber cancelled"))
+                .doOnNext(msg -> log.info("Sending to subscriber: {}", msg));
     }
 
     public void notifier(Pet pet) {
